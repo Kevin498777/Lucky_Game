@@ -1,5 +1,6 @@
 import random
 import time
+import math
 
 class Personaje:
     def __init__(self):
@@ -12,6 +13,7 @@ class Personaje:
         self.dinero = 0
         self.vida_constante = 0
         self.defensa_costante = 0
+        self.fuerza_costante = 0
 #ASIGANR VALORES A LOS PERSONAJES#########
     def asignar_nombre(self):
         self.nombre = input("Asigna un nombre a tu personaje: ")
@@ -40,6 +42,7 @@ class Personaje:
             self.fuerza = random.randint(2, 10)
         elif self.elemento == "Aire":
             self.fuerza = random.randint(1, 7)
+        self.fuerza_costante = self.fuerza
 
     def asignar_vitalidad(self): # Funcion para asignar la vida segun su elemento
         if self.elemento == "Fuego":
@@ -56,7 +59,7 @@ class Personaje:
         if self.elemento in ("Fuego", "Agua"):
             self.defensa = random.randint(1, 10)
         elif self.elemento == "Tierra":
-            self.defensa = random.randint(5, 25)
+            self.defensa = random.randint(10, 25)
         elif self.elemento == "Aire":
             self.defensa = random.randint(1, 6)           
         self.defensa_costante = self.defensa
@@ -65,7 +68,7 @@ class Personaje:
         self.suerte = random.randint(1, 20)
 
     def asignar_dinero(self): # Funcion para asignar dinero inicial
-        self.dinero = 6
+        self.dinero = 60
 
     def mostrar_personaje(self):
         print("\n=== Datos del personaje ===")
@@ -78,60 +81,88 @@ class Personaje:
         print(f"Dinero: {self.dinero}")
         print("============================")
 
+#Tienda *************************************************************
+# Parámetros de ajuste
+precio_base = 5
+alpha = 0.8
+
+
+def coste_mejora(fuerza_actual):
+    return math.ceil(precio_base * (fuerza_actual / 10) ** alpha)
 
 def tienda():
-    def caso1():
-        if mi_personaje.dinero >= 3:
-            mi_personaje.vitalidad = mi_personaje.vida_constante
-            mi_personaje.dinero -= 3
-            print("🧪 Vida restaurada al máximo.")
+    while True:
+        coste_f = coste_mejora(mi_personaje.fuerza)
+        
+        print("\n===== Bienvenido a la tienda =====")
+        print("[1] Vida al máximo        || Costo 3 monedas")
+        print("[2] Defensa al máximo     || Costo 3 monedas")
+        print("[3] Mejorar vida +10%     || Costo 7 monedas")
+        print("[4] Mejorar defensa +10%  || Costo 7 monedas")
+        print(f"[5] Mejorar fuerza +10%   || Costo {coste_f} monedas")
+        print("[0] Volver al menú principal")
+        print(f"Dinero: {mi_personaje.dinero}")
+
+        try:
+            caso = int(input("Selecciona una opción (0-4): "))
+        except ValueError:
+            print("❌ Entrada inválida.")
+            continue
+
+        if caso == 0:
+            Menu()
+            break
+
+        elif caso == 1: # Funcion para rellenar la vida al maximo
+            if mi_personaje.dinero >= 3:
+                mi_personaje.dinero -= 3
+                mi_personaje.vitalidad = mi_personaje.vida_constante
+                print("🧪 Vida restaurada al máximo.")
+            else:
+                print(f"Dinero insuficiente {mi_personaje.dinero}")
+
+        elif caso == 2: # Fucion para rellenar el escudo al maximo
+            if mi_personaje.dinero >= 3:
+                mi_personaje.dinero -= 3
+                mi_personaje.defensa = mi_personaje.defensa_costante
+                print("🛡️ Defensa restaurada al máximo.")
+            else:
+                print(f"Dinero insuficiente {mi_personaje.dinero}")
+
+        elif caso == 3: # Funcion para mejorar la vida maxima
+            if mi_personaje.vitalidad == mi_personaje.vida_constante:
+                if mi_personaje.dinero >= 7:
+                    mi_personaje.dinero -= 7
+                    mi_personaje.vida_constante += mi_personaje.vida_constante * 0.1
+                    mi_personaje.vitalidad = mi_personaje.vida_constante
+                    print("❤️🔼 Vida aumentada en un 10%.")
+                else:
+                    print(f"Dinero insuficiente {mi_personaje.dinero}")
+            else:
+                print("Restaura la vida maxima para aplicar la mejora")
+
+        elif caso == 4: # Funcion para mejorar la defensa maxima
+            if mi_personaje.defensa == mi_personaje.defensa_costante:
+                if mi_personaje.dinero >= 7:
+                    mi_personaje.dinero -= 7
+                    mi_personaje.defensa_costante += mi_personaje.defensa_costante * 0.1
+                    mi_personaje.defensa = mi_personaje.defensa_costante
+                    print("🛡️🔼 Defensa aumentada en un 10%.")
+                else:
+                    print(f"Dinero insuficiente {mi_personaje.dinero}")
+            else:
+                print("Restaura la defensa maxima para aplicar la mejora")
+        elif caso == 5:
+            if mi_personaje.dinero >= coste_f:
+                mi_personaje.dinero -= coste_f
+                mi_personaje.fuerza_costante += mi_personaje.fuerza_costante * 0.1
+                mi_personaje.fuerza = mi_personaje.fuerza_costante
+                print(f"💪🔼 Fuerza aumentada en un 10%. Ahora {mi_personaje.fuerza:.1f}.")
+            else:
+                print(f"Dinero insuficiente ({mi_personaje.dinero} < {coste_f})")
         else:
-            print(f"Dinero insuficiente {mi_personaje.dinero}")
-        tienda()
-
-    def caso2():
-        if mi_personaje.dinero >= 3:
-            mi_personaje.defensa = mi_personaje.defensa_costante
-            mi_personaje.dinero -= 3
-            print("🛡️ Defensa restaurada al máximo.")
-        else:
-            print(f"Dinero insuficiente {mi_personaje.dinero}")
-        tienda()
-
-    def caso3():
-        if mi_personaje.dinero >= 7:
-            mi_personaje.vida_constante += mi_personaje.vida_constante * 0.1
-            mi_personaje.vitalidad = mi_personaje.vida_constante
-            mi_personaje.dinero -= 7
-            print("❤️ Vida aumentada en un 10%.")
-        else:
-            print(f"Dinero insuficiente {mi_personaje.dinero}")
-        tienda()
-
-    def caso4():
-        Menu()
-
-    print("\n===== Bienvenido a la tienda =====")
-    print("[1] Vida al máximo     || Costo 3 monedas")
-    print("[2] Defensa al máximo  || Costo 3 monedas")
-    print("[3] Mejorar vida +10%  || Costo 7 monedas")
-    print("[4] Volver al menú principal")
-    print(f"Dinero: {mi_personaje.dinero}")
-
-    opciones = {
-        1: caso1,
-        2: caso2,
-        3: caso3,
-        4: caso4
-    }
-
-    try:
-        eleccion = int(input("Selecciona una opción (1-4): "))
-        opciones.get(eleccion, lambda: print("Opción no válida"))()
-    except ValueError:
-        print("❌ Entrada inválida.")
-        tienda()
-
+            print("❌ Opción no válida.")
+#*************************************************************************************
 def pelear(personaje1, personaje2):
     print("\n¡Comienza la batalla!")
     print(f"{personaje1.nombre} VS {personaje2.nombre}\n")
@@ -140,22 +171,21 @@ def pelear(personaje1, personaje2):
 
     while personaje1.vitalidad > 0 and personaje2.vitalidad > 0:
         print(f"\n--- Ronda {ronda} ---")
-        ataque1 = random.randint(1, personaje1.fuerza)
-        ataque2 = random.randint(1, personaje2.fuerza)
+        ataque1 = random.randint(1, int(personaje1.fuerza))
+        ataque2 = random.randint(1, int(personaje2.fuerza))
 
         daño1 = max(ataque1 - personaje2.defensa, 1)
         daño2 = max(ataque2 - personaje1.defensa, 1)
-
-        if ataque1 == personaje1.fuerza:
+        # FUNCION ROMPE ESCUDO************************
+        if ataque1 >= personaje1.fuerza * 0.9:
             if personaje1.elemento == "Aire":
                 personaje2.defensa = max(personaje2.defensa - 5, 0)
                 print(f"🔥 ¡{personaje1.nombre} ejecuta Corta Escudo! Defensa de {personaje2.nombre} baja a {personaje2.defensa}")
-                time.sleep(2)           
             else:
                 personaje2.defensa = max(personaje2.defensa - 2, 0)
                 print(f"🔥 ¡{personaje1.nombre} ejecuta Rompe Escudo! Defensa de {personaje2.nombre} baja a {personaje2.defensa}")
-                time.sleep(2)
-        if ataque2 == personaje2.fuerza:
+            time.sleep(2)           
+        if ataque2 >= personaje2.fuerza * 0.9:
             if personaje2.elemento == "Aire":
                 personaje1.defensa = max(personaje1.defensa - 5, 0)
                 print(f"🔥 ¡{personaje2.nombre} ejecuta Corta Escudo! Defensa de {personaje1.nombre} baja a {personaje1.defensa}")
@@ -164,23 +194,23 @@ def pelear(personaje1, personaje2):
                 personaje1.defensa = max(personaje1.defensa - 2, 0)
                 print(f"🔥 ¡{personaje2.nombre} ejecuta Rompe Escudo! Defensa de {personaje1.nombre} baja a {personaje1.defensa}")
                 time.sleep(2)
-
+        #****************************
         personaje1.vitalidad -= daño2
         personaje2.vitalidad -= daño1
-
-        personaje1.suerte += random.randint(1, personaje1.suerte)
-        personaje2.suerte += random.randint(1, personaje2.suerte)
+        
+        personaje1.suerte += random.randint(1, 5)
+        personaje2.suerte += random.randint(1, 5)
 
         if personaje1.suerte >= 30:
             if personaje1.elemento in ("Fuego", "Aire"):
-                golpe_azar = random.randint(2, 8)
+                golpe_azar = random.randint(2, 6)
                 daño_extra = daño1 * golpe_azar
                 personaje2.vitalidad -= daño_extra
                 print(f"💥 {personaje1.nombre} activa ataque especial: {daño_extra} de daño extra.")
                 personaje1.suerte = 1
                 time.sleep(2)            
             else:    
-                golpe_azar = random.randint(1, 5)
+                golpe_azar = random.randint(1, 4)
                 daño_extra = daño1 * golpe_azar
                 personaje2.vitalidad -= daño_extra
                 print(f"💥 {personaje1.nombre} activa ataque especial: {daño_extra} de daño extra.")
@@ -188,14 +218,14 @@ def pelear(personaje1, personaje2):
                 time.sleep(2)
         if personaje2.suerte >= 30:
             if personaje2.elemento in ("Fuego", "Aire"):
-                golpe_azar = random.randint(2, 8)
+                golpe_azar = random.randint(200, 600) #*****************
                 daño_extra = daño2 * golpe_azar
                 personaje1.vitalidad -= daño_extra
                 print(f"💥 {personaje2.nombre} activa ataque especial: {daño_extra} de daño extra.")
                 personaje2.suerte = 1
                 time.sleep(2)                
             else:
-                golpe_azar = random.randint(1, 5)
+                golpe_azar = random.randint(100, 400) #*****************
                 daño_extra = daño2 * golpe_azar
                 personaje1.vitalidad -= daño_extra
                 print(f"💥 {personaje2.nombre} activa ataque especial: {daño_extra} de daño extra.")
@@ -211,9 +241,10 @@ def pelear(personaje1, personaje2):
 
     print("\n=== Resultado de la batalla ===")
     if personaje1.vitalidad > personaje2.vitalidad:
+        mi_personaje.mostrar_personaje()
         print(f"🏆 ¡{personaje1.nombre} gana la batalla!")
-        mi_personaje.dinero += 5 # RESULTADO DE LA PELEA GANAS 5 MONEDAS
-        print("Felicidades ganaste 5 monedas")
+        mi_personaje.dinero += 7 # RESULTADO DE LA PELEA GANAS 5 MONEDAS
+        print("Felicidades ganaste 7 monedas")
         evento = input("¿Buscar nueva batalla [1] o ir a la tienda [2]? ")
         if personaje_rival.vitalidad <= 0:
             nuevo_personaje_rival()
@@ -227,7 +258,13 @@ def pelear(personaje1, personaje2):
             Menu()
     elif personaje2.vitalidad > personaje1.vitalidad:
         print(f"🏆 ¡{personaje2.nombre} gana la batalla!")
-        Menu()
+        eventor = input(f"Resusitar por 10 monedas? {mi_personaje.dinero} preciona 1 para resusitar: ")
+        if eventor == "1":
+            media_vida = mi_personaje.vida_constante // 2
+            mi_personaje.vitalidad = media_vida
+            Menu()
+        else:
+            print("👋 ¡Gracias por jugar!")
     else:
         print("🤝 ¡Empate!")
         Menu()
