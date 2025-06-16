@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Checklist de Aprendizaje en Python</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #194218;
+      color: #333;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+
+    h2 {
+      margin-top: 40px;
+      color: #34495e;
+      border-bottom: 2px solid #9ae98a;
+      padding-bottom: 5px;
+    }
+
+    .categoria {
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      padding: 8px 0;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    input[type="checkbox"] {
+      margin-right: 10px;
+      transform: scale(1.2);
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      background-color: #43b32f;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Checklist de Aprendizaje: Python</h1>
+
+    <div class="categoria">
+      <h2>✅ Fundamentos</h2>
+      <label><input type="checkbox">Aprender variables</label>
+      <label><input type="checkbox">Aprender tipos de datos (int, float, str, bool)</label>
+      <label><input type="checkbox">Aprender operadores aritméticos y lógicos</label>
+      <label><input type="checkbox">Aprender condicionales (if, elif, else)</label>
+      <label><input type="checkbox">Aprender bucle for</label>
+      <label><input type="checkbox">Aprender bucle while</label>
+      <label><input type="checkbox">Aprender funciones (def)</label>
+      <label><input type="checkbox">Aprender manejo de errores (try, except)</label>
+      <label><input type="checkbox">Aprender comentarios y buenas prácticas</label>
+    </div>
+
+    <div class="categoria">
+      <h2>📚 Estructuras de Datos</h2>
+      <label><input type="checkbox">Aprender listas (list)</label>
+      <label><input type="checkbox">Aprender tuplas (tuple)</label>
+      <label><input type="checkbox">Aprender diccionarios (dict)</label>
+      <label><input type="checkbox">Aprender conjuntos (set)</label>
+      <label><input type="checkbox">Aprender comprensión de listas (list comprehensions)</label>
+    </div>
+
+    <div class="categoria">
+      <h2>🔄 Entrada y salida</h2>
+      <label><input type="checkbox">Aprender input() y print()</label>
+      <label><input type="checkbox">Aprender formato de cadenas (f-strings, .format())</label>
+      <label><input type="checkbox">Leer y escribir archivos (open, with)</label>
+    </div>
+
+    <div class="categoria">
+      <h2>⚙️ Programación modular</h2>
+      <label><input type="checkbox">Importar módulos (import)</label>
+      <label><input type="checkbox">Crear módulos propios</label>
+      <label><input type="checkbox">Usar funciones de bibliotecas estándar (math, random, etc.)</label>
+    </div>
+
+    <div class="categoria">
+      <h2>🧠 Programación orientada a objetos</h2>
+      <label><input type="checkbox">Aprender clases y objetos</label>
+      <label><input type="checkbox">Aprender atributos y métodos</label>
+      <label><input type="checkbox">Aprender herencia</label>
+      <label><input type="checkbox">Aprender encapsulamiento</label>
+    </div>
+
+    <div class="categoria">
+      <h2>🧪 Temas intermedios</h2>
+      <label><input type="checkbox">Uso de funciones lambda</label>
+      <label><input type="checkbox">Aprender manejo de listas anidadas</label>
+      <label><input type="checkbox">Entender *args y **kwargs</label>
+      <label><input type="checkbox">Introducción a decoradores</label>
+      <label><input type="checkbox">Aprender a usar map(), filter() y reduce()</label>
+    </div>
+  </div>
+</body>
+</html>
