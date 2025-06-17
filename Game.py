@@ -366,7 +366,11 @@ def nuevo_personaje_rival():
 
 
 # === INICIAR JUEGO ===
+"""
 crear_personaje()
 nuevo_personaje_rival()
 Menu()
+
+"""
+
 
