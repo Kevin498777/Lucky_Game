@@ -14,12 +14,13 @@ class Personaje:
         self.vida_constante = 0
         self.defensa_costante = 0
         self.fuerza_costante = 0
+        
 #ASIGANR VALORES A LOS PERSONAJES#########
     def asignar_nombre(self):
         self.nombre = input("Asigna un nombre a tu personaje: ")
 
     def asignar_nombre_auto(self):
-        nombre_aleatorio = ["Arkan", "Zephyr", "Nyra", "Thorne", "Eira", "Kael", "Liora", "Draven", "Selene", "Orin"]
+        nombre_aleatorio = ["Arkan", "Zephyr", "Nyra", "Thorne", "Eira", "Kael", "Liora", "Draven", "Seleste", "Orion", "Colosus"]
         self.nombre = random.choice(nombre_aleatorio)
 
     def asignar_elemento(self): # Fucion para asignar el elemto aleatorio a dicho personaje
@@ -68,8 +69,9 @@ class Personaje:
         self.suerte = random.randint(1, 20)
 
     def asignar_dinero(self): # Funcion para asignar dinero inicial
-        self.dinero = 60
-
+        self.dinero = 6
+        
+        
     def mostrar_personaje(self):
         print("\n=== Datos del personaje ===")
         print(f"Nombre: {self.nombre}")
@@ -195,42 +197,71 @@ def pelear(personaje1, personaje2):
                 print(f"🔥 ¡{personaje2.nombre} ejecuta Rompe Escudo! Defensa de {personaje1.nombre} baja a {personaje1.defensa}")
                 time.sleep(2)
         #****************************
-        personaje1.vitalidad -= daño2
-        personaje2.vitalidad -= daño1
+        # Esquiva del personaje 1 (si es Aire)
+        if personaje1.elemento == "Aire":
+            esquivar1 = random.randint(1, 5)
+            if esquivar1 == 3:
+                print(f"💨 {personaje1.nombre} esquiva el ataque!")
+            else:
+                personaje1.vitalidad -= daño2
+        else:
+            personaje1.vitalidad -= daño2
+
+        # Esquiva del personaje 2 (si es Aire)
+        if personaje2.elemento == "Aire":
+            esquivar2 = random.randint(1, 5)
+            if esquivar2 == 3:
+                print(f"💨 {personaje2.nombre} esquiva el ataque!")
+            else:
+                personaje2.vitalidad -= daño1
+        else:
+            personaje2.vitalidad -= daño1
+
         
         personaje1.suerte += random.randint(1, 5)
         personaje2.suerte += random.randint(1, 5)
 
+#ATAQUE ESPECIAL
         if personaje1.suerte >= 30:
             if personaje1.elemento in ("Fuego", "Aire"):
                 golpe_azar = random.randint(2, 6)
-                daño_extra = daño1 * golpe_azar
-                personaje2.vitalidad -= daño_extra
-                print(f"💥 {personaje1.nombre} activa ataque especial: {daño_extra} de daño extra.")
-                personaje1.suerte = 1
-                time.sleep(2)            
-            else:    
+            else:
                 golpe_azar = random.randint(1, 4)
-                daño_extra = daño1 * golpe_azar
-                personaje2.vitalidad -= daño_extra
+
+            daño_extra = daño1 * golpe_azar
+
+            if personaje2.elemento == "Tierra":
+                daño_bloqueado = max(0, daño_extra - int(personaje2.defensa * 0.1))
+                print(f"🛡️ {personaje2.nombre} bloquea parte del ataque especial")
+                print(f"💥 {personaje1.nombre} activa ataque especial: {daño_bloqueado} de daño extra.")
+                personaje2.vitalidad -= daño_bloqueado
+            else:
                 print(f"💥 {personaje1.nombre} activa ataque especial: {daño_extra} de daño extra.")
-                personaje1.suerte = 1
-                time.sleep(2)
+                personaje2.vitalidad -= daño_extra
+
+            personaje1.suerte = 1
+            time.sleep(2)
+            #*****************************
+            # ATAQUE ESPECIAL PERSONAJE 2
         if personaje2.suerte >= 30:
             if personaje2.elemento in ("Fuego", "Aire"):
-                golpe_azar = random.randint(200, 600) #*****************
-                daño_extra = daño2 * golpe_azar
-                personaje1.vitalidad -= daño_extra
-                print(f"💥 {personaje2.nombre} activa ataque especial: {daño_extra} de daño extra.")
-                personaje2.suerte = 1
-                time.sleep(2)                
+                golpe_azar = random.randint(2, 6)
             else:
-                golpe_azar = random.randint(100, 400) #*****************
-                daño_extra = daño2 * golpe_azar
-                personaje1.vitalidad -= daño_extra
+                golpe_azar = random.randint(1, 4)
+
+            daño_extra = daño2 * golpe_azar
+
+            if personaje1.elemento == "Tierra":
+                daño_bloqueado = max(1, daño_extra - int(personaje1.defensa * 0.1))
+                print(f"🛡️ {personaje1.nombre} bloquea parte del ataque especial")
+                print(f"💥 {personaje2.nombre} activa ataque especial: {daño_bloqueado} de daño extra.")
+                personaje1.vitalidad -= daño_bloqueado
+            else:
                 print(f"💥 {personaje2.nombre} activa ataque especial: {daño_extra} de daño extra.")
-                personaje2.suerte = 1
-                time.sleep(2)
+                personaje1.vitalidad -= daño_extra
+
+            personaje2.suerte = 1
+            time.sleep(2)
 
         print(f"{personaje1.nombre} hace {daño1} de daño.")
         print(f"{personaje2.nombre} hace {daño2} de daño.")
@@ -243,8 +274,8 @@ def pelear(personaje1, personaje2):
     if personaje1.vitalidad > personaje2.vitalidad:
         mi_personaje.mostrar_personaje()
         print(f"🏆 ¡{personaje1.nombre} gana la batalla!")
-        mi_personaje.dinero += 7 # RESULTADO DE LA PELEA GANAS 5 MONEDAS
-        print("Felicidades ganaste 7 monedas")
+        mi_personaje.dinero += 10 # RESULTADO DE LA PELEA GANAS 5 MONEDAS
+        print("Felicidades ganaste 10 monedas")
         evento = input("¿Buscar nueva batalla [1] o ir a la tienda [2]? ")
         if personaje_rival.vitalidad <= 0:
             nuevo_personaje_rival()
@@ -258,12 +289,14 @@ def pelear(personaje1, personaje2):
             Menu()
     elif personaje2.vitalidad > personaje1.vitalidad:
         print(f"🏆 ¡{personaje2.nombre} gana la batalla!")
-        eventor = input(f"Resusitar por 10 monedas? {mi_personaje.dinero} preciona 1 para resusitar: ")
-        if eventor == "1":
-            media_vida = mi_personaje.vida_constante // 2
-            mi_personaje.vitalidad = media_vida
-            Menu()
+        eventor = input(f"Resusitar por 10 monedas? |${mi_personaje.dinero}| preciona 1 para resusitar: ")
+        if personaje1.dinero >= 10:
+            if eventor == "1":
+                media_vida = mi_personaje.vida_constante // 2
+                mi_personaje.vitalidad = media_vida
+                Menu()
         else:
+            print("\nDinero insuficiente")
             print("👋 ¡Gracias por jugar!")
     else:
         print("🤝 ¡Empate!")
@@ -308,6 +341,7 @@ def crear_personaje():
     mi_personaje.asignar_defensa()
     mi_personaje.asignar_suerte()
     mi_personaje.asignar_dinero()
+    
 def crear_personaje_rival():
     global personaje_rival
     personaje_rival = Personaje()
